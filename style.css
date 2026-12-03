@@ -2,7 +2,9 @@
 
 html {
 	background: #efefec;
-	background-image: radial-gradient(#999999 1px, transparent 1px);
+	background-image:
+		linear-gradient(to right, #d4d4d0 2px, transparent 2px),
+		linear-gradient(to bottom, #d4d4d0 2px, transparent 2px);
 	background-size: 16px 16px;
 }
 
