@@ -35,6 +35,6 @@ fn main() {
 }
 ```
 
-<button onclick="navigator.clipboard.writeText(document.querySelector('pre code, pre').innerText)">copy code</button>
+<button class="copy" onclick="navigator.clipboard.writeText(document.querySelector('pre code, pre').innerText)">copy code</button>
 
 ---

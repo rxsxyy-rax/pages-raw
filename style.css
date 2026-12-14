@@ -146,6 +146,19 @@ button {
 		box-shadow 0.05s, transform 0.05s;
 }
 
+button.copy::before {
+	content: "";
+	display: inline-block;
+	width: 0.8em;
+	height: 0.8em;
+	margin-right: 0.3em;
+	vertical-align: middle;
+	background-color: currentColor;
+	-webkit-mask: url("/assets/clipboard.png") no-repeat center / contain;
+	mask: url("/assets/clipboard.png") no-repeat center / contain;
+	transition: background-color 0.1s;
+}
+
 button:hover {
 	background: #343434;
 	color: #bcbcb9;
