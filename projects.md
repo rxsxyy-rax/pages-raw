@@ -11,6 +11,8 @@ all of my projects (including this website) are free to use and licensed under t
 
 ---
 
+- [talktalk](https://github.com/rxsxyy-rax/talktalk): volume booster app for android, made purely out of spite, includes device profiles and notification controls
+
 - [pagen](https://github.com/rxsxyy-rax/pagen): small markdown to html converter, can also be used to generate static html websites... like this one!!!!!!
 
 ---
