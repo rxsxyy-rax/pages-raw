@@ -13,7 +13,7 @@ FOOTTEMPLATE = "footer.md.ignore"
 
 PFLAGS = -v -s "style.css" -S $(FOOTTEMPLATE) -t "freebuttpics"
 
-.PHONY: all clean deploy post extra
+.PHONY: all clean deploy serve post extra
 
 all: clean
 	mkdir -p $(OUT)
@@ -24,6 +24,9 @@ all: clean
 
 clean:
 	rm -rf ./$(OUT)
+
+serve: all
+	npx --yes serve $(OUT)
 
 deploy: all
 	$(NEOCITIES) push $(OUT)

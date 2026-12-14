@@ -3,9 +3,9 @@
 html {
 	background: #efefec;
 	background-image:
-		linear-gradient(to right, #d4d4d0 2px, transparent 2px),
-		linear-gradient(to bottom, #d4d4d0 2px, transparent 2px);
-	background-size: 16px 16px;
+		linear-gradient(to right, #d8d8d0 2px, transparent 2px),
+		linear-gradient(to bottom, #d8d8d0 2px, transparent 2px);
+	background-size: 6px 6px;
 }
 
 * {
@@ -93,8 +93,6 @@ a:hover {
 	color: #bcbcb9;
 }
 
-/* Link icon: the png is used as a mask and filled with the text
-   colour, so it always matches the link and fades with it */
 a::after {
 	content: "";
 	display: inline-block;
@@ -108,7 +106,6 @@ a::after {
 	transition: background-color 0.2s;
 }
 
-/* Web buttons */
 footer p img {
 	display: inline-block;
 	width: auto;
@@ -121,8 +118,49 @@ ul, ol {
 	margin: 0
 }
 
-/* Site title: the page's first h1, moved into its own box
-   on the left side of the page, above the nav */
+pre {
+	max-width: 100%;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	margin: 0.5rem 0;
+	padding: 0.25rem 0.5rem;
+	border: 1px solid #777;
+	border-radius: 6px;
+}
+
+pre code {
+	font-variation-settings: "MONO" 1, "CASL" 0;
+}
+
+button {
+	margin: 0.25rem 6px 6px 0;
+	padding: 0 0.5rem;
+	border: 2px solid #777;
+	border-radius: 6px;
+	background: #bcbcb9;
+	box-shadow: 4px 4px #999;
+	color: #343434;
+	line-height: 1.5rem;
+	cursor: pointer;
+	transition: color 0.1s, background-color 0.1s,
+		box-shadow 0.05s, transform 0.05s;
+}
+
+button:hover {
+	background: #343434;
+	color: #bcbcb9;
+}
+
+button:active {
+	box-shadow: 1px 1px #999;
+	transform: translate(3px, 3px);
+}
+
+button:focus-visible {
+	outline: 2px dashed #777;
+	outline-offset: 2px;
+}
+
 body > h1:first-child {
 	position: absolute;
 	top: -2px;
@@ -137,11 +175,8 @@ body > h1:first-child {
 	line-height: 1.5rem;
 }
 
-/* Navigation: the link line right after the page's first h1,
-   moved into its own box below the title box */
 body > h1:first-child + p {
 	position: absolute;
-	/* title box height (1.5rem line + 1rem padding + 4px border) + 1rem gap */
 	top: calc(-2px + 3.5rem + 4px);
 	right: calc(100% + 2px + 1.5rem);
 	width: 8rem;
@@ -162,21 +197,15 @@ body > h1:first-child + p a:last-child {
 	border-bottom: 0;
 }
 
-/* The rule under the nav is no longer needed */
 body > h1:first-child + p + hr {
 	display: none;
 }
 
-/* Narrow screens: title and nav become their own boxes stacked
-   above the content box. The body itself is no longer drawn; the
-   content box is drawn by body::before, which is pinned (as an
-   absolutely positioned grid child) from grid line 3 - i.e. just
-   below the title and nav - down to the bottom of the body. */
 @media (max-width: 40rem) {
 	body {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		z-index: 0;
-		/* extra right/bottom space so the 10px shadow isn't clipped */
 		margin: 1rem calc(1rem + 10px) calc(1rem + 10px) 1rem;
 		padding: 0;
 		max-width: none;
@@ -188,8 +217,6 @@ body > h1:first-child + p + hr {
 	body::before {
 		content: "";
 		position: absolute;
-		/* without insets an abspos box shrinks to nothing; this
-		   stretches it to fill its grid area */
 		inset: 0;
 		grid-row: 3 / auto;
 		grid-column: 1 / -1;
@@ -200,7 +227,6 @@ body > h1:first-child + p + hr {
 		box-shadow: 10px 10px #999;
 	}
 
-	/* Content sits inside the drawn box: inset by border + padding */
 	body > hr ~ * {
 		width: auto;
 		margin-left: calc(2px + 0.5rem);

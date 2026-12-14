@@ -1,0 +1,10 @@
+# todo
+
+- [ ] `git add extra/gists` (it's linked from extra/index.md but untracked)
+- [ ] extra/index.md: fix `[projects](projects)` -> `/projects` (currently resolves to /extra/projects)
+- [ ] extra/index.md: make gist link absolute -> `/extra/gists/bsearch-in-calx`
+- [ ] extra/index.md: add trailing double space after "collection of undocumented code of some use case" so it doesn't merge with the next line
+- [ ] add a favicon to assets/
+- [ ] check after a build that `&lt;` in the bsearch gist renders as `<` (and not literally)
+- [ ] christmas post: rename `blog/2026-12-25-christmas-.md.ignore` (broken slug) and add it to blog/index.md as the current post when publishing
+- [ ] fill in TBD sections: socials -> friends, extra -> gallery, extra -> music
