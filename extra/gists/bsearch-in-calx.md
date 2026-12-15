@@ -7,10 +7,10 @@
 # bsearch in calx
 
 ```
-/// Perform binary search on list 
-fn bsearch(ls: List&lt;i32>, n: i32) -> i32 {
+fn bsearch(ls: List<i32>, n: i32) {
     var lo: usize = 0
     var hi: usize = ls.len()
+    var i: i32 = 0
     while lo < hi {
         let m = (lo + hi) / 2
         if ls[m] < n {
@@ -18,20 +18,20 @@ fn bsearch(ls: List&lt;i32>, n: i32) -> i32 {
         } else {
             hi = m
         }
+        i += 1
     }
     if lo < ls.len() and ls[lo] == n {
-        return i32.wrap(lo)
+        println("{n}: found at index {lo} in {i} steps")
+    } else {
+        println("{n}: not found ({i} steps)")
     }
-    return -1
 }
 
-/// Entry point
 fn main() {
-    let ls: List&lt;i32> = [10, 21, 32, 43, 54, 65, 76, 87, 98, 109, 110, 121]
-    println("{bsearch(ls, 10)}")
-    println("{bsearch(ls, 87)}")
-    println("{bsearch(ls, 54)}")
-    println("{bsearch(ls, 121)}")
+    let ls: List<i32> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    bsearch(ls, 10)
+    bsearch(ls, 2)
+    bsearch(ls, 17)
 }
 ```
 
