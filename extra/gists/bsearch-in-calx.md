@@ -7,7 +7,7 @@
 # bsearch in calx
 
 ```
-fn bsearch(ls: List<i32>, n: i32) {
+fn bsearch(ls: List&lti32>, n: i32) {
     var lo: usize = 0
     var hi: usize = ls.len()
     var i: i32 = 0
@@ -28,7 +28,7 @@ fn bsearch(ls: List<i32>, n: i32) {
 }
 
 fn main() {
-    let ls: List<i32> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    let ls: List&lti32> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
     bsearch(ls, 10)
     bsearch(ls, 2)
     bsearch(ls, 17)
